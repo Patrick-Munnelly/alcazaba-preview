@@ -48,8 +48,8 @@
 }
 </script>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preload" as="image" href="img/hero-gardens-1100.webp" media="(max-width: 1100px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/hero-gardens.webp" media="(min-width: 1101px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-1100.webp" media="(max-width: 1100px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-1920.webp" media="(min-width: 1101px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -188,7 +188,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--sea); outline-o
   background:
     linear-gradient(90deg, rgba(6, 26, 37, 0.94) 0%, rgba(8, 34, 47, 0.86) 38%, rgba(10, 42, 57, 0.52) 68%, rgba(12, 50, 66, 0.28) 100%),
     linear-gradient(180deg, rgba(6, 26, 37, 0.6) 0%, rgba(6, 26, 37, 0.14) 38%, rgba(6, 26, 37, 0.34) 100%),
-    url("img/hero-gardens.webp") center 45% / cover no-repeat,
+    url("img/hero-1920.webp") center 45% / cover no-repeat,
     linear-gradient(168deg, #0d3346 0%, #175f78 46%, #2a7d92 78%, #6fae9f 100%);
   overflow: hidden;
 }
@@ -197,7 +197,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--sea); outline-o
     background:
       linear-gradient(90deg, rgba(6, 26, 37, 0.94) 0%, rgba(8, 34, 47, 0.86) 38%, rgba(10, 42, 57, 0.52) 68%, rgba(12, 50, 66, 0.28) 100%),
       linear-gradient(180deg, rgba(6, 26, 37, 0.6) 0%, rgba(6, 26, 37, 0.14) 38%, rgba(6, 26, 37, 0.34) 100%),
-      url("img/hero-gardens-1100.webp") center 45% / cover no-repeat,
+      url("img/hero-1100.webp") center 45% / cover no-repeat,
       linear-gradient(168deg, #0d3346 0%, #175f78 46%, #2a7d92 78%, #6fae9f 100%);
   }
 }
@@ -312,18 +312,19 @@ section { padding: 96px 0; }
 .amenities { background: var(--sand); }
 .amenity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; list-style: none; }
 .amenity {
-  background: var(--white); border-radius: var(--radius); padding: 30px 28px;
+  background: var(--white); border-radius: var(--radius); padding: 0 0 28px; overflow: hidden;
   box-shadow: 0 10px 30px -18px rgba(14, 61, 80, 0.25);
   transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 .amenity:hover { transform: translateY(-5px); box-shadow: 0 22px 44px -18px rgba(14, 61, 80, 0.32); }
-.amenity .icon, .owner-card .icon {
+.amenity img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 22px; background: var(--sand-deep); }
+.owner-card .icon {
   width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 20px;
   background: linear-gradient(150deg, var(--sea) 0%, var(--sea-deep) 100%);
 }
-.amenity .icon svg, .owner-card .icon svg { width: 26px; height: 26px; }
-.amenity h3 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 600; margin-bottom: 8px; }
-.amenity p { font-size: 0.92rem; color: var(--ink-soft); }
+.owner-card .icon svg { width: 26px; height: 26px; }
+.amenity h3 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 600; margin-bottom: 8px; padding: 0 28px; }
+.amenity p { font-size: 0.92rem; color: var(--ink-soft); padding: 0 28px; }
 
 /* ---------- The Setting ---------- */
 .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
@@ -436,7 +437,7 @@ section { padding: 96px 0; }
   .hero {
     background:
       linear-gradient(180deg, rgba(6, 26, 37, 0.84) 0%, rgba(8, 34, 47, 0.78) 40%, rgba(8, 34, 47, 0.7) 65%, rgba(8, 34, 47, 0.5) 100%),
-      url("img/hero-gardens-1100.webp") 40% 45% / cover no-repeat,
+      url("img/hero-1100.webp") 40% 45% / cover no-repeat,
       linear-gradient(168deg, #0d3346 0%, #175f78 46%, #2a7d92 78%, #6fae9f 100%);
   }
   .hero-inner { padding: 140px 0 200px; }
@@ -444,6 +445,8 @@ section { padding: 96px 0; }
   .amenity-grid, .owners-grid, .feature-grid, .gallery-grid { grid-template-columns: 1fr; }
   .ph-tall { min-height: 340px; }
   .feature-card { min-height: 360px; }
+  /* The headings wrap to two lines on phones and sit higher on the photo, so the shade starts a little sooner */
+  .feature-card .overlay { background: linear-gradient(180deg, rgba(8, 32, 45, 0) 0%, rgba(8, 32, 45, 0.64) 36%, rgba(8, 32, 45, 0.9) 100%); }
 }
 @media (max-width: 520px) {
   .container { width: calc(100% - 32px); }
@@ -536,7 +539,7 @@ section { padding: 96px 0; }
         </div>
       </div>
       <div class="ph ph-tall reveal">
-        <img src="img/arch.webp" width="1200" height="900" loading="lazy" decoding="async" data-i18n-alt="img_heritage" alt="White Mediterranean terraces of Alcazaba Beach among palm gardens, with the mountains behind">
+        <img src="img/landmark-800.webp" srcset="img/landmark-800.webp 800w, img/landmark-1400.webp 1400w" sizes="(min-width: 1188px) 512px, (min-width: 961px) calc((100vw - 112px) * 0.475), calc(100vw - 32px)" width="1400" height="933" loading="lazy" decoding="async" data-i18n-alt="img_heritage" alt="Aerial view of Alcazaba Beach: white terraces among palms beside the beach, with the mountains behind">
       </div>
     </div>
   </section>
@@ -563,42 +566,42 @@ section { padding: 96px 0; }
       </div>
       <ul class="amenity-grid">
         <li class="amenity reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 16c1.5 1.2 3.5 1.2 5 0s3.5-1.2 5 0 3.5 1.2 5 0 3.5-1.2 5 0M3 20c1.5 1.2 3.5 1.2 5 0s3.5-1.2 5 0 3.5 1.2 5 0 3.5-1.2 5 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M7 12V6a2 2 0 0 1 4 0M11 12V6a2 2 0 0 1 4 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <img src="img/am-pools-800.webp" srcset="img/am-pools-480.webp 480w, img/am-pools-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="533" loading="lazy" decoding="async" data-i18n-alt="a1_alt" alt="Aerial view of a curved swimming pool with sun loungers, among palms and white apartments">
           <h3 data-i18n="a1_h">Seven swimming pools</h3>
           <p data-i18n="a1_p">Pools set throughout the gardens, each serving its own phase and surrounded by lawns and planting.</p>
         </li>
         <li class="amenity reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.6"/><path d="M5.5 5.5c4 3 9 10 13 13M18.5 5.5c-4 3-9 10-13 13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <img src="img/am-tennis-800.webp" srcset="img/am-tennis-480.webp 480w, img/am-tennis-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="534" loading="lazy" decoding="async" data-i18n-alt="a2_alt" alt="Row of tennis courts lined with hedges and palms">
           <h3 data-i18n="a2_h">Tennis &amp; padel</h3>
           <p data-i18n="a2_p">Five tennis courts and three padel courts, with an active community of players all season.</p>
         </li>
         <li class="amenity reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1.5" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.5" stroke="#fff" stroke-width="1.6"/><path d="M12 5v14M2 10h3v4H2M22 10h-3v4h3" stroke="#fff" stroke-width="1.6"/></svg></div>
+          <img src="img/am-football-800.webp" srcset="img/am-football-480.webp 480w, img/am-football-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="691" loading="lazy" decoding="async" data-i18n-alt="a3_alt" alt="The grass football pitch with a goal, beside a white building">
           <h3 data-i18n="a3_h">Football pitch</h3>
           <p data-i18n="a3_p">A natural-grass football pitch — a rarity on the coast, loved by children and adults alike.</p>
         </li>
         <li class="amenity reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M4 9v6M20 9v6M6.5 12h11" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <img src="img/am-gym-800.webp" srcset="img/am-gym-480.webp 480w, img/am-gym-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="600" loading="lazy" decoding="async" data-i18n-alt="a4_alt" alt="Gym with cardio machines and weights, looking out to the gardens and the sea">
           <h3 data-i18n="a4_h">Gym &amp; sauna</h3>
           <p data-i18n="a4_p">A new, state-of-the-art gymnasium is being built on the front line to the sea, facing directly onto the water — opening in 2027. The sauna is a separate facility in Phase 4.</p>
         </li>
         <li class="amenity reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h16M6 20V10l6-5 6 5v10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20v-4h4v4" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <img src="img/am-restaurant-800.webp" srcset="img/am-restaurant-480.webp 480w, img/am-restaurant-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="533" loading="lazy" decoding="async" data-i18n-alt="a5_alt" alt="Thatched restaurant pavilions and sun loungers on the lawn, below the white terraces">
           <h3 data-i18n="a5_h">Restaurant &amp; beach bar</h3>
           <p data-i18n="a5_p">A seasonal restaurant and chiringuito for the exclusive use of owners and their guests.</p>
         </li>
         <li class="amenity reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20h18" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M6.5 20V8.5M9.5 20V8.5M6.5 12h3M6.5 15.5h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 8.5c0 6.5 4 11.5 8.5 11.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="5" r="2" stroke="#fff" stroke-width="1.6"/></svg></div>
+          <img src="img/am-playground-800.webp" srcset="img/am-playground-480.webp 480w, img/am-playground-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="534" loading="lazy" decoding="async" data-i18n-alt="a6_alt" alt="Children's play frame with an orange tube slide on the lawn">
           <h3 data-i18n="a6_h">Children's playground</h3>
           <p data-i18n="a6_p">A dedicated play area set in the gardens for younger residents and their guests.</p>
         </li>
         <li class="amenity reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11" rx="1.6" stroke="#fff" stroke-width="1.6"/><path d="M2 19.5h20M10 9.5h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <img src="img/am-coworking-800.webp" srcset="img/am-coworking-480.webp 480w, img/am-coworking-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="743" loading="lazy" decoding="async" data-i18n-alt="a7_alt" alt="Co-working room with desks, bookshelves and garden views">
           <h3 data-i18n="a7_h">Co-working space</h3>
           <p data-i18n="a7_p">A shared workspace on site for residents who work remotely.</p>
         </li>
         <li class="amenity reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.6" stroke="#fff" stroke-width="1.6"/><circle cx="18.5" cy="16.5" r="3.6" stroke="#fff" stroke-width="1.6"/><path d="M5.5 16.5 9.8 7.5h4.4l4.3 9M9.8 7.5h4.4M10.5 7.5l4.6 9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <img src="img/am-bikes-800.webp" srcset="img/am-bikes-480.webp 480w, img/am-bikes-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="534" loading="lazy" decoding="async" data-i18n-alt="a8_alt" alt="Bicycles hung on wall racks in the storage room">
           <h3 data-i18n="a8_h">Bicycle storage</h3>
           <p data-i18n="a8_p">A secure storage room where residents can keep their bicycles.</p>
         </li>
@@ -615,14 +618,14 @@ section { padding: 96px 0; }
       </div>
       <div class="feature-grid">
         <div class="feature-card reveal">
-          <img src="img/beach.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="">
+          <img src="img/beachfront-800.webp" srcset="img/beachfront-800.webp 800w, img/beachfront-1400.webp 1400w" sizes="(min-width: 1188px) 556px, (min-width: 721px) calc((100vw - 76px) / 2), calc(100vw - 32px)" width="1400" height="1003" loading="lazy" decoding="async" alt="">
           <div class="overlay">
             <h3 data-i18n="s1_h">Half a kilometre of beachfront</h3>
             <p data-i18n="s1_p">A 500-metre stretch of Mediterranean shoreline with views to Gibraltar and the coast of Africa.</p>
           </div>
         </div>
         <div class="feature-card reveal">
-          <img src="img/gardenpath.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="">
+          <img src="img/gardens-800.webp" srcset="img/gardens-800.webp 800w, img/gardens-1400.webp 1400w" sizes="(min-width: 1188px) 556px, (min-width: 721px) calc((100vw - 76px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" alt="">
           <div class="overlay">
             <h3 data-i18n="s2_h">Award-winning tropical gardens</h3>
             <p data-i18n="s2_p">Prize-winning landscaping — palms, waterfalls and flowering walkways cared for daily.</p>
@@ -640,12 +643,18 @@ section { padding: 96px 0; }
         <h2 id="gal-h" data-i18n="gal_h">Life at Alcazaba Beach</h2>
       </div>
       <ul class="gallery-grid reveal">
-        <li class="ph"><img src="img/poolsea-800.webp" srcset="img/poolsea-thumb.webp 480w, img/poolsea-800.webp 800w, img/poolsea.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g1" alt="Curved swimming pool with thatched parasols and the sparkling Mediterranean beyond"></li>
-        <li class="ph"><img src="img/flowers-800.webp" srcset="img/flowers-thumb.webp 360w, img/flowers-800.webp 800w, img/flowers.webp 1050w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1050" height="1400" loading="lazy" decoding="async" data-i18n-alt="g2" alt="Flowering beds in the community gardens"></li>
-        <li class="ph"><img src="img/gazebo-800.webp" srcset="img/gazebo-thumb.webp 480w, img/gazebo-800.webp 800w, img/gazebo.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g3" alt="Wrought-iron pergola looking out over the sea"></li>
-        <li class="ph"><img src="img/terrace-800.webp" srcset="img/terrace-thumb.webp 480w, img/terrace-800.webp 800w, img/terrace.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g4" alt="Sun loungers on the seafront terrace"></li>
-        <li class="ph"><img src="img/gpool-800.webp" srcset="img/gpool-thumb.webp 480w, img/gpool-800.webp 800w, img/gpool.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g5" alt="Swimming pool framed by palms, with the Mediterranean beyond"></li>
-        <li class="ph"><img src="img/lawn-800.webp" srcset="img/lawn-thumb.webp 480w, img/lawn-800.webp 800w, img/lawn.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g6" alt="Lawns and palms running down to the beachfront"></li>
+        <li class="ph"><img src="img/gallery-01-800.webp" srcset="img/gallery-01-480.webp 480w, img/gallery-01-800.webp 800w, img/gallery-01-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g1" alt="Lawns and a winding path through the palm gardens, with the white apartments behind"></li>
+        <li class="ph"><img src="img/gallery-02-800.webp" srcset="img/gallery-02-480.webp 480w, img/gallery-02-800.webp 800w, img/gallery-02-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="819" loading="lazy" decoding="async" data-i18n-alt="g2" alt="A shaded garden path leading to a swimming pool beneath the trees"></li>
+        <li class="ph"><img src="img/gallery-03-800.webp" srcset="img/gallery-03-480.webp 480w, img/gallery-03-800.webp 800w, img/gallery-03-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g3" alt="Palms and clipped hedges in front of a white apartment building"></li>
+        <li class="ph"><img src="img/gallery-04-800.webp" srcset="img/gallery-04-480.webp 480w, img/gallery-04-800.webp 800w, img/gallery-04-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g4" alt="Wrought-iron gazebo on a terrace above the sea"></li>
+        <li class="ph"><img src="img/gallery-05-800.webp" srcset="img/gallery-05-480.webp 480w, img/gallery-05-800.webp 800w, img/gallery-05-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g5" alt="Garden path curving beneath a large tree, between palms and lawns"></li>
+        <li class="ph"><img src="img/gallery-06-800.webp" srcset="img/gallery-06-480.webp 480w, img/gallery-06-800.webp 800w, img/gallery-06-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g6" alt="Olive tree and flower beds beside a terracotta path, with the white terraces behind"></li>
+        <li class="ph"><img src="img/gallery-07-800.webp" srcset="img/gallery-07-480.webp 480w, img/gallery-07-800.webp 800w, img/gallery-07-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g7" alt="Round bed of pink flowers on the lawn, with a thatched pavilion and white apartments"></li>
+        <li class="ph"><img src="img/gallery-08-800.webp" srcset="img/gallery-08-480.webp 480w, img/gallery-08-800.webp 800w, img/gallery-08-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g8" alt="Terracotta paving and lawns leading to a swimming pool, framed by trees"></li>
+        <li class="ph"><img src="img/gallery-09-800.webp" srcset="img/gallery-09-480.webp 480w, img/gallery-09-800.webp 800w, img/gallery-09-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="1757" loading="lazy" decoding="async" data-i18n-alt="g9" alt="Garden path between palms and banana leaves"></li>
+        <li class="ph"><img src="img/gallery-10-800.webp" srcset="img/gallery-10-480.webp 480w, img/gallery-10-800.webp 800w, img/gallery-10-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g10" alt="White apartment building seen through the trees across a lawn"></li>
+        <li class="ph"><img src="img/gallery-11-800.webp" srcset="img/gallery-11-480.webp 480w, img/gallery-11-800.webp 800w, img/gallery-11-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g11" alt="Olive tree and a boulder beside a swimming pool in the gardens"></li>
+        <li class="ph"><img src="img/gallery-12-800.webp" srcset="img/gallery-12-480.webp 480w, img/gallery-12-800.webp 800w, img/gallery-12-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g12" alt="Tree-lined entrance road with a thatched gatehouse"></li>
       </ul>
     </div>
   </section>
@@ -679,7 +688,7 @@ section { padding: 96px 0; }
         </ul>
         <div class="map-frame reveal">
           <div class="map">
-            <img src="img/aerial.webp" width="1200" height="900" loading="lazy" decoding="async" data-i18n-alt="img_aerial" alt="Aerial view of Alcazaba Beach and its gardens">
+            <img src="img/location-800.webp" srcset="img/location-800.webp 800w, img/location-1400.webp 1400w" sizes="(min-width: 1188px) 600px, (min-width: 961px) calc((100vw - 96px) * 0.55), calc(100vw - 32px)" width="1400" height="933" loading="lazy" decoding="async" data-i18n-alt="img_aerial" alt="Aerial view of Alcazaba Beach on the coast at sunset">
           </div>
           <div class="map-actions">
             <button type="button" class="btn btn-primary map-load" data-i18n="map_btn" aria-describedby="map-note">Show the map</button>
@@ -782,7 +791,7 @@ section { padding: 96px 0; }
       her_p2: "Today it remains one of the most prestigious residential estates on the coast: low-rise Mediterranean architecture woven through mature tropical gardens, cascading water features and shaded walkways — all meticulously maintained and just ten minutes from the historic centre of Estepona.",
       aw_h: "Awards",
       aw_p: "Alcazaba Beach has received several awards, such as Best Development on the Costa del Sol, Best Community Gardens on the Costa del Sol and the Architectural Heritage Prize for Urbanisations of Environmental Interest, awarded by the Government of Andalucía.",
-      img_heritage: "White Mediterranean terraces of Alcazaba Beach among palm gardens, with the mountains behind",
+      img_heritage: "Aerial view of Alcazaba Beach: white terraces among palms beside the beach, with the mountains behind",
       vis_kicker: "Our vision",
       vis_q: "To preserve the architectural identity of Alcazaba Beach, with respect for the ideas and philosophy of Melvin Villarroel, who designed Andalusian-style apartments set within a tropical garden — while continuously improving its gardens, infrastructure and services, so that it remains one of the reference residential communities of the Costa del Sol.",
       am_kicker: "Amenities",
@@ -800,19 +809,33 @@ section { padding: 96px 0; }
       s1_h: "Half a kilometre of beachfront", s1_p: "A 500-metre stretch of Mediterranean shoreline with views to Gibraltar and the coast of Africa.",
       s2_h: "Award-winning tropical gardens", s2_p: "Prize-winning landscaping — palms, waterfalls and flowering walkways cared for daily.",
       gal_kicker: "Gallery", gal_h: "Life at Alcazaba Beach",
-      g1: "Curved swimming pool with thatched parasols and the sparkling Mediterranean beyond",
-      g2: "Flowering beds in the community gardens",
-      g3: "Wrought-iron pergola looking out over the sea",
-      g4: "Sun loungers on the seafront terrace",
-      g5: "Swimming pool framed by palms, with the Mediterranean beyond",
-      g6: "Lawns and palms running down to the beachfront",
+      g1: "Lawns and a winding path through the palm gardens, with the white apartments behind",
+      g2: "A shaded garden path leading to a swimming pool beneath the trees",
+      g3: "Palms and clipped hedges in front of a white apartment building",
+      g4: "Wrought-iron gazebo on a terrace above the sea",
+      g5: "Garden path curving beneath a large tree, between palms and lawns",
+      g6: "Olive tree and flower beds beside a terracotta path, with the white terraces behind",
+      g7: "Round bed of pink flowers on the lawn, with a thatched pavilion and white apartments",
+      g8: "Terracotta paving and lawns leading to a swimming pool, framed by trees",
+      g9: "Garden path between palms and banana leaves",
+      g10: "White apartment building seen through the trees across a lawn",
+      g11: "Olive tree and a boulder beside a swimming pool in the gardens",
+      g12: "Tree-lined entrance road with a thatched gatehouse",
+      a1_alt: "Aerial view of a curved swimming pool with sun loungers, among palms and white apartments",
+      a2_alt: "Row of tennis courts lined with hedges and palms",
+      a3_alt: "The grass football pitch with a goal, beside a white building",
+      a4_alt: "Gym with cardio machines and weights, looking out to the gardens and the sea",
+      a5_alt: "Thatched restaurant pavilions and sun loungers on the lawn, below the white terraces",
+      a6_alt: "Children's play frame with an orange tube slide on the lawn",
+      a7_alt: "Co-working room with desks, bookshelves and garden views",
+      a8_alt: "Bicycles hung on wall racks in the storage room",
       loc_kicker: "Location", loc_h: "Ten minutes from Estepona, thirty from everywhere",
       loc_addr: "Calle del Mare Nostrum · Carretera Cádiz-Málaga, km 158 · 29680 Estepona, Málaga, Spain",
       l1_h: "Estepona old town — 10 min", l1_p: "Or a 30-minute stroll along the seafront promenade.",
       l2_h: "Puerto Banús — 15 min · Marbella — 25 min", l2_p: "The best of the coast within easy reach by car.",
       l3_h: "Málaga Airport — 55 min · Gibraltar — 40 min", l3_p: "Two international airports within an hour's drive.",
       l4_h: "Direct access to the Senda Litoral", l4_p: "Fine dining, boutiques and beach clubs within walking distance — Hacienda del Mar, Meliá Collection and Laguna Village next door.",
-      img_aerial: "Aerial view of Alcazaba Beach and its gardens",
+      img_aerial: "Aerial view of Alcazaba Beach on the coast at sunset",
       map_btn: "Show the map", map_note: "Loads Google Maps, which may set cookies.",
       map_open: "Open in Google Maps (new tab) ↗", map_title: "Google map of Alcazaba Beach, Estepona",
       own_kicker: "For Owners &amp; Residents", own_h: "Your community, at your fingertips",
@@ -845,7 +868,7 @@ section { padding: 96px 0; }
       her_p2: "Hoy sigue siendo una de las urbanizaciones más prestigiosas de la costa: arquitectura mediterránea de baja altura entre jardines tropicales maduros, cascadas y paseos sombreados — todo cuidado con esmero y a solo diez minutos del casco antiguo de Estepona.",
       aw_h: "Premios",
       aw_p: "Alcazaba Beach ha recibido varios premios, como Mejor Urbanización de la Costa del Sol, Mejores Jardines Comunitarios de la Costa del Sol y el Premio al Patrimonio Arquitectónico para Urbanizaciones de Interés Ambiental, otorgado por la Junta de Andalucía.",
-      img_heritage: "Las terrazas blancas mediterráneas de Alcazaba Beach entre jardines de palmeras, con la montaña al fondo",
+      img_heritage: "Vista aérea de Alcazaba Beach: terrazas blancas entre palmeras junto a la playa, con la montaña al fondo",
       vis_kicker: "Nuestra visión",
       vis_q: "Preservar la identidad arquitectónica de Alcazaba Beach, con respeto por las ideas y la filosofía de Melvin Villarroel, que concibió apartamentos de estilo andaluz integrados en un jardín tropical — y mejorar de forma continua sus jardines, infraestructuras y servicios, para que siga siendo una de las comunidades residenciales de referencia de la Costa del Sol.",
       am_kicker: "Instalaciones",
@@ -863,19 +886,33 @@ section { padding: 96px 0; }
       s1_h: "Medio kilómetro de playa", s1_p: "500 metros de litoral mediterráneo con vistas a Gibraltar y a la costa de África.",
       s2_h: "Jardines tropicales premiados", s2_p: "Jardines galardonados — palmeras, cascadas y paseos floridos cuidados a diario.",
       gal_kicker: "Galería", gal_h: "La vida en Alcazaba Beach",
-      g1: "Piscina de formas curvas con sombrillas de paja y el Mediterráneo al fondo",
-      g2: "Parterres en flor en los jardines de la comunidad",
-      g3: "Pérgola de hierro forjado con vistas al mar",
-      g4: "Hamacas en la terraza frente al mar",
-      g5: "Piscina rodeada de palmeras, con el Mediterráneo al fondo",
-      g6: "Céspedes y palmeras que descienden hasta la playa",
+      g1: "Céspedes y un sendero sinuoso entre los jardines de palmeras, con los apartamentos blancos al fondo",
+      g2: "Un sendero a la sombra que lleva a una piscina bajo los árboles",
+      g3: "Palmeras y setos recortados frente a un edificio de apartamentos blanco",
+      g4: "Templete de hierro forjado en una terraza sobre el mar",
+      g5: "Sendero del jardín que se curva bajo un gran árbol, entre palmeras y césped",
+      g6: "Olivo y parterres junto a un camino de terracota, con las terrazas blancas al fondo",
+      g7: "Parterre redondo de flores rosas en el césped, con un cenador de paja y apartamentos blancos",
+      g8: "Pavimento de terracota y césped hasta una piscina, enmarcados por árboles",
+      g9: "Sendero del jardín entre palmeras y hojas de platanera",
+      g10: "Edificio de apartamentos blanco visto entre los árboles, al otro lado del césped",
+      g11: "Olivo y una roca junto a una piscina en los jardines",
+      g12: "Camino de entrada arbolado con una caseta de techo de paja",
+      a1_alt: "Vista aérea de una piscina de formas curvas con hamacas, entre palmeras y apartamentos blancos",
+      a2_alt: "Hilera de pistas de tenis entre setos y palmeras",
+      a3_alt: "El campo de fútbol de césped con una portería, junto a un edificio blanco",
+      a4_alt: "Gimnasio con máquinas de cardio y pesas, con vistas a los jardines y al mar",
+      a5_alt: "Pabellones del restaurante con techo de paja y hamacas en el césped, bajo las terrazas blancas",
+      a6_alt: "Parque infantil con un tobogán de tubo naranja sobre el césped",
+      a7_alt: "Sala de coworking con mesas, estanterías y vistas al jardín",
+      a8_alt: "Bicicletas colgadas en soportes de pared en el cuarto de bicicletas",
       loc_kicker: "Ubicación", loc_h: "A diez minutos de Estepona, a treinta de todo",
       loc_addr: "Calle del Mare Nostrum · Carretera Cádiz-Málaga, km 158 · 29680 Estepona, Málaga, España",
       l1_h: "Casco antiguo de Estepona — 10 min", l1_p: "O un paseo de 30 minutos por el paseo marítimo.",
       l2_h: "Puerto Banús — 15 min · Marbella — 25 min", l2_p: "Lo mejor de la costa a un paso en coche.",
       l3_h: "Aeropuerto de Málaga — 55 min · Gibraltar — 40 min", l3_p: "Dos aeropuertos internacionales a menos de una hora.",
       l4_h: "Acceso directo a la Senda Litoral", l4_p: "Restaurantes, boutiques y clubes de playa a poca distancia a pie — Hacienda del Mar, Meliá Collection y Laguna Village, al lado.",
-      img_aerial: "Vista aérea de Alcazaba Beach y sus jardines",
+      img_aerial: "Vista aérea de Alcazaba Beach en la costa al atardecer",
       map_btn: "Mostrar el mapa", map_note: "Carga Google Maps, que puede instalar cookies.",
       map_open: "Abrir en Google Maps (nueva pestaña) ↗", map_title: "Mapa de Google de Alcazaba Beach, Estepona",
       own_kicker: "Para Propietarios y Residentes", own_h: "Su comunidad, al alcance de la mano",
