@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alcazaba Beach — Estepona, Costa del Sol</title>
-<meta name="description" content="380 luxury apartments in 8 hectares of award-winning tropical gardens, with over half a kilometre of private beachfront in Estepona.">
+<meta name="description" content="380 luxury apartments in 11 hectares of award-winning tropical gardens, with over half a kilometre of private beachfront in Estepona.">
 <link rel="canonical" href="https://patrick-munnelly.github.io/alcazaba-preview/">
 <link rel="icon" href="img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alcazaba Beach">
 <meta property="og:title" content="Alcazaba Beach — Estepona, Costa del Sol">
-<meta property="og:description" content="380 luxury apartments in 8 hectares of award-winning tropical gardens, with over half a kilometre of private beachfront in Estepona.">
+<meta property="og:description" content="380 luxury apartments in 11 hectares of award-winning tropical gardens, with over half a kilometre of private beachfront in Estepona.">
 <meta property="og:url" content="https://patrick-munnelly.github.io/alcazaba-preview/">
 <meta property="og:image" content="https://patrick-munnelly.github.io/alcazaba-preview/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "ApartmentComplex",
   "name": "Alcazaba Beach",
-  "description": "380 luxury apartments in 8 hectares of award-winning tropical gardens, with over half a kilometre of private beachfront in Estepona.",
+  "description": "380 luxury apartments in 11 hectares of award-winning tropical gardens, with over half a kilometre of private beachfront in Estepona.",
   "url": "https://patrick-munnelly.github.io/alcazaba-preview/",
   "image": "https://patrick-munnelly.github.io/alcazaba-preview/img/share.jpg",
   "numberOfAccommodationUnits": 380,
@@ -345,6 +345,73 @@ section { padding: 96px 0; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 262px; gap: 20px; list-style: none; }
 .gallery-grid .ph { min-height: 0; box-shadow: 0 10px 30px -18px rgba(14, 61, 80, 0.3); }
 
+/* ---------- Photo galleries: cards and gallery photos open the lightbox ---------- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+/* The heading is a button; its ::after covers the whole card, so the whole box can be clicked */
+.amenity, .feature-card { position: relative; }
+.card-open {
+  font: inherit; color: inherit; text-align: inherit; text-shadow: inherit;
+  background: none; border: 0; padding: 0; cursor: pointer;
+}
+.card-open::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); }
+.card-open:focus-visible { outline: none; }
+/* Two-tone ring drawn inside the card, visible on light backgrounds and on photographs */
+.card-open:focus-visible::after, .ph-open:focus-visible {
+  outline: 3px solid var(--sea-deep); outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--white); border-radius: var(--radius);
+}
+/* The Setting: the photo sits behind the text, and zooms gently on hover */
+.feature-card { isolation: isolate; }
+.feature-card > img { z-index: -1; transition: transform 0.6s ease; }
+.feature-card .overlay { position: static; }
+.feature-card:hover > img, .feature-card:focus-within > img { transform: scale(1.04); }
+.ph-open {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  padding: 0; border: 0; background: none; cursor: zoom-in;
+}
+.ph-open img { transition: transform 0.5s ease; }
+.ph-open:hover img, .ph-open:focus-visible img { transform: scale(1.04); }
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; color: var(--white);
+  background: #08202d;
+}
+.lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.lightbox::backdrop { background: rgba(8, 32, 45, 0.6); }
+.lb-top {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 16px 14px 28px; padding-top: calc(14px + env(safe-area-inset-top, 0px));
+}
+.lb-title { flex: 1; font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; line-height: 1.3; }
+.lb-count { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.85); font-variant-numeric: tabular-nums; }
+.lb-stage {
+  position: relative; display: flex; align-items: center; justify-content: center; min-height: 0;
+  padding: 0 80px 32px; padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  touch-action: pan-y pinch-zoom;
+}
+.lb-img {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain;
+  border-radius: 6px; box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.25s ease; user-select: none; -webkit-user-drag: none;
+}
+.lb-img.loading { opacity: 0.35; }
+.lb-btn {
+  display: grid; place-items: center; width: 48px; height: 48px; flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 999px;
+  background: rgba(8, 32, 45, 0.55); color: var(--white); cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.lb-btn:hover { background: rgba(255, 255, 255, 0.16); border-color: var(--white); }
+.lb-btn svg { width: 22px; height: 22px; }
+.lightbox .lb-btn:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; border-radius: 999px; }
+.lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); margin-top: -16px; }
+.lb-prev { left: 16px; }
+.lb-next { right: 16px; }
+
 /* ---------- Location ---------- */
 .location { background: var(--sea-deep); color: var(--white); }
 .location .kicker { color: var(--gold-soft); }
@@ -411,6 +478,7 @@ section { padding: 96px 0; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
   .amenity:hover, .btn:hover { transform: none; }
+  .feature-card:hover > img, .feature-card:focus-within > img, .ph-open:hover img, .ph-open:focus-visible img { transform: none; }
 }
 
 /* ---------- Responsive ---------- */
@@ -447,6 +515,13 @@ section { padding: 96px 0; }
   .feature-card { min-height: 360px; }
   /* The headings wrap to two lines on phones and sit higher on the photo, so the shade starts a little sooner */
   .feature-card .overlay { background: linear-gradient(180deg, rgba(8, 32, 45, 0) 0%, rgba(8, 32, 45, 0.64) 36%, rgba(8, 32, 45, 0.9) 100%); }
+  /* Phones: the photo uses the full width; the arrows sit over its edges */
+  .lb-top { padding-left: 18px; }
+  .lb-title { font-size: 1.05rem; }
+  .lb-stage { padding: 0 0 24px; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .lb-img { border-radius: 0; }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
 }
 @media (max-width: 520px) {
   .container { width: calc(100% - 32px); }
@@ -502,7 +577,7 @@ section { padding: 96px 0; }
     <div class="container hero-inner" id="main" tabindex="-1">
       <p class="hero-kicker" data-i18n="hero_kicker">Estepona's New Golden Mile</p>
       <h1 id="hero-h" data-i18n="hero_h">Mediterranean living, <em>perfected</em> over decades.</h1>
-      <p data-i18n="hero_p">380 luxury apartments set in 8 hectares of award-winning tropical gardens, with over half a kilometre of private beachfront in Estepona.</p>
+      <p data-i18n="hero_p">380 luxury apartments set in 11 hectares of award-winning tropical gardens, with over half a kilometre of private beachfront in Estepona.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="#heritage" data-i18n="hero_btn">Discover Alcazaba Beach</a>
         <a class="btn btn-ghost" href="https://patrick-munnelly.github.io/alcazaba-owner-preview/" data-owners hidden data-i18n="hero_owners">Owners' Area</a>
@@ -516,7 +591,7 @@ section { padding: 96px 0; }
       <ul class="stats-grid reveal" data-i18n-aria="stats_label" aria-label="Alcazaba Beach in numbers">
         <li class="stat"><strong>380</strong><span data-i18n="st1">Apartments</span></li>
         <li class="stat"><strong>500&nbsp;m</strong><span data-i18n="st2">Beachfront</span></li>
-        <li class="stat"><strong data-i18n="st3_n">8</strong><span data-i18n="st3">Hectares</span></li>
+        <li class="stat"><strong data-i18n="st3_n">11</strong><span data-i18n="st3">Hectares</span></li>
         <li class="stat"><strong>7</strong><span data-i18n="st4">Swimming pools</span></li>
       </ul>
     </div>
@@ -567,42 +642,42 @@ section { padding: 96px 0; }
       <ul class="amenity-grid">
         <li class="amenity reveal">
           <img src="img/am-pools-800.webp" srcset="img/am-pools-480.webp 480w, img/am-pools-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="533" loading="lazy" decoding="async" data-i18n-alt="a1_alt" alt="Aerial view of a curved swimming pool with sun loungers, among palms and white apartments">
-          <h3 data-i18n="a1_h">Seven swimming pools</h3>
+          <h3><button type="button" class="card-open" data-gallery="pools" aria-haspopup="dialog"><span data-i18n="a1_h">Seven swimming pools</span><span class="sr-only" data-count="pools"></span></button></h3>
           <p data-i18n="a1_p">Pools set throughout the gardens, each serving its own phase and surrounded by lawns and planting.</p>
         </li>
         <li class="amenity reveal">
           <img src="img/am-tennis-800.webp" srcset="img/am-tennis-480.webp 480w, img/am-tennis-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="534" loading="lazy" decoding="async" data-i18n-alt="a2_alt" alt="Row of tennis courts lined with hedges and palms">
-          <h3 data-i18n="a2_h">Tennis &amp; padel</h3>
+          <h3><button type="button" class="card-open" data-gallery="tennis" aria-haspopup="dialog"><span data-i18n="a2_h">Tennis &amp; padel</span><span class="sr-only" data-count="tennis"></span></button></h3>
           <p data-i18n="a2_p">Five tennis courts and three padel courts, with an active community of players all season.</p>
         </li>
         <li class="amenity reveal">
           <img src="img/am-football-800.webp" srcset="img/am-football-480.webp 480w, img/am-football-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="691" loading="lazy" decoding="async" data-i18n-alt="a3_alt" alt="The grass football pitch with a goal, beside a white building">
-          <h3 data-i18n="a3_h">Football pitch</h3>
+          <h3><button type="button" class="card-open" data-gallery="football" aria-haspopup="dialog"><span data-i18n="a3_h">Football pitch</span><span class="sr-only" data-count="football"></span></button></h3>
           <p data-i18n="a3_p">A natural-grass football pitch — a rarity on the coast, loved by children and adults alike.</p>
         </li>
         <li class="amenity reveal">
           <img src="img/am-gym-800.webp" srcset="img/am-gym-480.webp 480w, img/am-gym-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="600" loading="lazy" decoding="async" data-i18n-alt="a4_alt" alt="Gym with cardio machines and weights, looking out to the gardens and the sea">
-          <h3 data-i18n="a4_h">Gym &amp; sauna</h3>
+          <h3><button type="button" class="card-open" data-gallery="gym" aria-haspopup="dialog"><span data-i18n="a4_h">Gym &amp; sauna</span><span class="sr-only" data-count="gym"></span></button></h3>
           <p data-i18n="a4_p">A new, state-of-the-art gymnasium is being built on the front line to the sea, facing directly onto the water — opening in 2027. The sauna is a separate facility in Phase 4.</p>
         </li>
         <li class="amenity reveal">
           <img src="img/am-restaurant-800.webp" srcset="img/am-restaurant-480.webp 480w, img/am-restaurant-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="533" loading="lazy" decoding="async" data-i18n-alt="a5_alt" alt="Thatched restaurant pavilions and sun loungers on the lawn, below the white terraces">
-          <h3 data-i18n="a5_h">Restaurant &amp; beach bar</h3>
+          <h3><button type="button" class="card-open" data-gallery="restaurant" aria-haspopup="dialog"><span data-i18n="a5_h">Restaurant &amp; beach bar</span><span class="sr-only" data-count="restaurant"></span></button></h3>
           <p data-i18n="a5_p">A seasonal restaurant and chiringuito for the exclusive use of owners and their guests.</p>
         </li>
         <li class="amenity reveal">
           <img src="img/am-playground-800.webp" srcset="img/am-playground-480.webp 480w, img/am-playground-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="534" loading="lazy" decoding="async" data-i18n-alt="a6_alt" alt="Children's play frame with an orange tube slide on the lawn">
-          <h3 data-i18n="a6_h">Children's playground</h3>
+          <h3><button type="button" class="card-open" data-gallery="playground" aria-haspopup="dialog"><span data-i18n="a6_h">Children's playground</span><span class="sr-only" data-count="playground"></span></button></h3>
           <p data-i18n="a6_p">A dedicated play area set in the gardens for younger residents and their guests.</p>
         </li>
         <li class="amenity reveal">
           <img src="img/am-coworking-800.webp" srcset="img/am-coworking-480.webp 480w, img/am-coworking-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="743" loading="lazy" decoding="async" data-i18n-alt="a7_alt" alt="Co-working room with desks, bookshelves and garden views">
-          <h3 data-i18n="a7_h">Co-working space</h3>
+          <h3><button type="button" class="card-open" data-gallery="coworking" aria-haspopup="dialog"><span data-i18n="a7_h">Co-working space</span><span class="sr-only" data-count="coworking"></span></button></h3>
           <p data-i18n="a7_p">A shared workspace on site for residents who work remotely.</p>
         </li>
         <li class="amenity reveal">
           <img src="img/am-bikes-800.webp" srcset="img/am-bikes-480.webp 480w, img/am-bikes-800.webp 800w" sizes="(min-width: 1188px) 365px, (min-width: 961px) calc((100vw - 92px) / 3), (min-width: 721px) calc((100vw - 70px) / 2), calc(100vw - 32px)" width="800" height="534" loading="lazy" decoding="async" data-i18n-alt="a8_alt" alt="Bicycles hung on wall racks in the storage room">
-          <h3 data-i18n="a8_h">Bicycle storage</h3>
+          <h3><button type="button" class="card-open" data-gallery="bikes" aria-haspopup="dialog"><span data-i18n="a8_h">Bicycle storage</span><span class="sr-only" data-count="bikes"></span></button></h3>
           <p data-i18n="a8_p">A secure storage room where residents can keep their bicycles.</p>
         </li>
       </ul>
@@ -620,14 +695,14 @@ section { padding: 96px 0; }
         <div class="feature-card reveal">
           <img src="img/beachfront-800.webp" srcset="img/beachfront-800.webp 800w, img/beachfront-1400.webp 1400w" sizes="(min-width: 1188px) 556px, (min-width: 721px) calc((100vw - 76px) / 2), calc(100vw - 32px)" width="1400" height="1003" loading="lazy" decoding="async" alt="">
           <div class="overlay">
-            <h3 data-i18n="s1_h">Half a kilometre of beachfront</h3>
+            <h3><button type="button" class="card-open" data-gallery="beachfront" aria-haspopup="dialog"><span data-i18n="s1_h">Half a kilometre of beachfront</span><span class="sr-only" data-count="beachfront"></span></button></h3>
             <p data-i18n="s1_p">A 500-metre stretch of Mediterranean shoreline with views to Gibraltar and the coast of Africa.</p>
           </div>
         </div>
         <div class="feature-card reveal">
           <img src="img/gardens-800.webp" srcset="img/gardens-800.webp 800w, img/gardens-1400.webp 1400w" sizes="(min-width: 1188px) 556px, (min-width: 721px) calc((100vw - 76px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" alt="">
           <div class="overlay">
-            <h3 data-i18n="s2_h">Award-winning tropical gardens</h3>
+            <h3><button type="button" class="card-open" data-gallery="gardens" aria-haspopup="dialog"><span data-i18n="s2_h">Award-winning tropical gardens</span><span class="sr-only" data-count="gardens"></span></button></h3>
             <p data-i18n="s2_p">Prize-winning landscaping — palms, waterfalls and flowering walkways cared for daily.</p>
           </div>
         </div>
@@ -643,18 +718,18 @@ section { padding: 96px 0; }
         <h2 id="gal-h" data-i18n="gal_h">Life at Alcazaba Beach</h2>
       </div>
       <ul class="gallery-grid reveal">
-        <li class="ph"><img src="img/gallery-01-800.webp" srcset="img/gallery-01-480.webp 480w, img/gallery-01-800.webp 800w, img/gallery-01-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g1" alt="Lawns and a winding path through the palm gardens, with the white apartments behind"></li>
-        <li class="ph"><img src="img/gallery-02-800.webp" srcset="img/gallery-02-480.webp 480w, img/gallery-02-800.webp 800w, img/gallery-02-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="819" loading="lazy" decoding="async" data-i18n-alt="g2" alt="A shaded garden path leading to a swimming pool beneath the trees"></li>
-        <li class="ph"><img src="img/gallery-03-800.webp" srcset="img/gallery-03-480.webp 480w, img/gallery-03-800.webp 800w, img/gallery-03-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g3" alt="Palms and clipped hedges in front of a white apartment building"></li>
-        <li class="ph"><img src="img/gallery-04-800.webp" srcset="img/gallery-04-480.webp 480w, img/gallery-04-800.webp 800w, img/gallery-04-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g4" alt="Wrought-iron gazebo on a terrace above the sea"></li>
-        <li class="ph"><img src="img/gallery-05-800.webp" srcset="img/gallery-05-480.webp 480w, img/gallery-05-800.webp 800w, img/gallery-05-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g5" alt="Garden path curving beneath a large tree, between palms and lawns"></li>
-        <li class="ph"><img src="img/gallery-06-800.webp" srcset="img/gallery-06-480.webp 480w, img/gallery-06-800.webp 800w, img/gallery-06-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g6" alt="Olive tree and flower beds beside a terracotta path, with the white terraces behind"></li>
-        <li class="ph"><img src="img/gallery-07-800.webp" srcset="img/gallery-07-480.webp 480w, img/gallery-07-800.webp 800w, img/gallery-07-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g7" alt="Round bed of pink flowers on the lawn, with a thatched pavilion and white apartments"></li>
-        <li class="ph"><img src="img/gallery-08-800.webp" srcset="img/gallery-08-480.webp 480w, img/gallery-08-800.webp 800w, img/gallery-08-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g8" alt="Terracotta paving and lawns leading to a swimming pool, framed by trees"></li>
-        <li class="ph"><img src="img/gallery-09-800.webp" srcset="img/gallery-09-480.webp 480w, img/gallery-09-800.webp 800w, img/gallery-09-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="1757" loading="lazy" decoding="async" data-i18n-alt="g9" alt="Garden path between palms and banana leaves"></li>
-        <li class="ph"><img src="img/gallery-10-800.webp" srcset="img/gallery-10-480.webp 480w, img/gallery-10-800.webp 800w, img/gallery-10-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g10" alt="White apartment building seen through the trees across a lawn"></li>
-        <li class="ph"><img src="img/gallery-11-800.webp" srcset="img/gallery-11-480.webp 480w, img/gallery-11-800.webp 800w, img/gallery-11-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g11" alt="Olive tree and a boulder beside a swimming pool in the gardens"></li>
-        <li class="ph"><img src="img/gallery-12-800.webp" srcset="img/gallery-12-480.webp 480w, img/gallery-12-800.webp 800w, img/gallery-12-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g12" alt="Tree-lined entrance road with a thatched gatehouse"></li>
+        <li class="ph"><button type="button" class="ph-open" data-gallery="gallery" data-index="0" aria-haspopup="dialog"><img src="img/gallery-01-800.webp" srcset="img/gallery-01-480.webp 480w, img/gallery-01-800.webp 800w, img/gallery-01-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g1" alt="Lawns and a winding path through the palm gardens, with the white apartments behind"></button></li>
+        <li class="ph"><button type="button" class="ph-open" data-gallery="gallery" data-index="1" aria-haspopup="dialog"><img src="img/gallery-02-800.webp" srcset="img/gallery-02-480.webp 480w, img/gallery-02-800.webp 800w, img/gallery-02-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="819" loading="lazy" decoding="async" data-i18n-alt="g2" alt="A shaded garden path leading to a swimming pool beneath the trees"></button></li>
+        <li class="ph"><button type="button" class="ph-open" data-gallery="gallery" data-index="2" aria-haspopup="dialog"><img src="img/gallery-03-800.webp" srcset="img/gallery-03-480.webp 480w, img/gallery-03-800.webp 800w, img/gallery-03-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g3" alt="Palms and clipped hedges in front of a white apartment building"></button></li>
+        <li class="ph"><button type="button" class="ph-open" data-gallery="gallery" data-index="3" aria-haspopup="dialog"><img src="img/gallery-04-800.webp" srcset="img/gallery-04-480.webp 480w, img/gallery-04-800.webp 800w, img/gallery-04-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g4" alt="Wrought-iron gazebo on a terrace above the sea"></button></li>
+        <li class="ph"><button type="button" class="ph-open" data-gallery="gallery" data-index="4" aria-haspopup="dialog"><img src="img/gallery-05-800.webp" srcset="img/gallery-05-480.webp 480w, img/gallery-05-800.webp 800w, img/gallery-05-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g5" alt="Garden path curving beneath a large tree, between palms and lawns"></button></li>
+        <li class="ph"><button type="button" class="ph-open" data-gallery="gallery" data-index="5" aria-haspopup="dialog"><img src="img/gallery-06-800.webp" srcset="img/gallery-06-480.webp 480w, img/gallery-06-800.webp 800w, img/gallery-06-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g6" alt="Olive tree and flower beds beside a terracotta path, with the white terraces behind"></button></li>
+        <li class="ph"><button type="button" class="ph-open" data-gallery="gallery" data-index="6" aria-haspopup="dialog"><img src="img/gallery-07-800.webp" srcset="img/gallery-07-480.webp 480w, img/gallery-07-800.webp 800w, img/gallery-07-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g7" alt="Round bed of pink flowers on the lawn, with a thatched pavilion and white apartments"></button></li>
+        <li class="ph"><button type="button" class="ph-open" data-gallery="gallery" data-index="7" aria-haspopup="dialog"><img src="img/gallery-08-800.webp" srcset="img/gallery-08-480.webp 480w, img/gallery-08-800.webp 800w, img/gallery-08-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g8" alt="Terracotta paving and lawns leading to a swimming pool, framed by trees"></button></li>
+        <li class="ph"><button type="button" class="ph-open" data-gallery="gallery" data-index="8" aria-haspopup="dialog"><img src="img/gallery-09-800.webp" srcset="img/gallery-09-480.webp 480w, img/gallery-09-800.webp 800w, img/gallery-09-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="1757" loading="lazy" decoding="async" data-i18n-alt="g9" alt="Garden path between palms and banana leaves"></button></li>
+        <li class="ph"><button type="button" class="ph-open" data-gallery="gallery" data-index="9" aria-haspopup="dialog"><img src="img/gallery-10-800.webp" srcset="img/gallery-10-480.webp 480w, img/gallery-10-800.webp 800w, img/gallery-10-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g10" alt="White apartment building seen through the trees across a lawn"></button></li>
+        <li class="ph"><button type="button" class="ph-open" data-gallery="gallery" data-index="10" aria-haspopup="dialog"><img src="img/gallery-11-800.webp" srcset="img/gallery-11-480.webp 480w, img/gallery-11-800.webp 800w, img/gallery-11-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g11" alt="Olive tree and a boulder beside a swimming pool in the gardens"></button></li>
+        <li class="ph"><button type="button" class="ph-open" data-gallery="gallery" data-index="11" aria-haspopup="dialog"><img src="img/gallery-12-800.webp" srcset="img/gallery-12-480.webp 480w, img/gallery-12-800.webp 800w, img/gallery-12-1400.webp 1400w" sizes="(min-width: 1188px) 367px, (min-width: 961px) calc((100vw - 88px) / 3), (min-width: 721px) calc((100vw - 68px) / 2), calc(100vw - 32px)" width="1400" height="934" loading="lazy" decoding="async" data-i18n-alt="g12" alt="Tree-lined entrance road with a thatched gatehouse"></button></li>
       </ul>
     </div>
   </section>
@@ -770,21 +845,35 @@ section { padding: 96px 0; }
   </div>
 </footer>
 
+<!-- Photo gallery: opened by the amenity cards, the Setting cards and the gallery photos -->
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+  <div class="lb-top">
+    <h2 class="lb-title" id="lb-title"></h2>
+    <p class="lb-count"><span class="lb-n" aria-hidden="true"></span><span class="sr-only lb-live" aria-live="polite"></span></p>
+    <button type="button" class="lb-btn lb-close" data-i18n-aria="lb_close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="lb-stage">
+    <img class="lb-img" alt="" decoding="async">
+    <button type="button" class="lb-btn lb-prev" data-i18n-aria="lb_prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="lb-btn lb-next" data-i18n-aria="lb_next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+
 <script>
 (function(){
   var T = {
     en: {
       doc_title: "Alcazaba Beach — Estepona, Costa del Sol",
-      doc_desc: "380 luxury apartments in 8 hectares of award-winning tropical gardens, with over half a kilometre of private beachfront in Estepona.",
+      doc_desc: "380 luxury apartments in 11 hectares of award-winning tropical gardens, with over half a kilometre of private beachfront in Estepona.",
       skip: "Skip to content",
       nav_label: "Main", lang_label: "Language", menu_open: "Open menu", menu_close: "Close menu",
       brand_label: "Alcazaba Beach, back to top", stats_label: "Alcazaba Beach in numbers",
       nav_heritage: "Heritage", nav_vision: "Vision", nav_amenities: "Amenities", nav_gallery: "Gallery", nav_location: "Location", nav_owners: "Owners",
       hero_kicker: "Estepona's New Golden Mile",
       hero_h: "Mediterranean living, <em>perfected</em> over decades.",
-      hero_p: "380 luxury apartments set in 8 hectares of award-winning tropical gardens, with over half a kilometre of private beachfront in Estepona.",
+      hero_p: "380 luxury apartments set in 11 hectares of award-winning tropical gardens, with over half a kilometre of private beachfront in Estepona.",
       hero_btn: "Discover Alcazaba Beach", hero_owners: "Owners' Area",
-      st1: "Apartments", st2: "Beachfront", st3_n: "8", st3: "Hectares", st4: "Swimming pools",
+      st1: "Apartments", st2: "Beachfront", st3_n: "11", st3: "Hectares", st4: "Swimming pools",
       her_kicker: "Our Heritage",
       her_h: "A landmark of the Costa del Sol, in Estepona",
       her_p1: "Conceived in the late 1980s and completed across five phases, Alcazaba Beach was designed by the renowned architect <strong>Melvin Villarroel</strong>, whose vision placed human space, the natural environment and Andalusian design tradition at the heart of the community.",
@@ -848,20 +937,22 @@ section { padding: 96px 0; }
       ft_explore: "Explore", ft_owners: "Owners' area", ft_contact: "Contact", ft_legal: "Legal",
       ft_privacy: "Privacy policy", ft_cookies: "Cookies policy", ft_notice: "Legal notice",
       ft_copy: "© 2026 Comunidad de Propietarios Alcazaba Beach. All rights reserved.",
-      ft_switch: "Versión en español", ft_switch_lang: "es"
+      ft_switch: "Versión en español", ft_switch_lang: "es",
+      lb_close: "Close", lb_prev: "Previous photo", lb_next: "Next photo",
+      lb_live: "Photo {n} of {t}", photo: "photo", photos: "photos"
     },
     es: {
       doc_title: "Alcazaba Beach — Estepona, Costa del Sol",
-      doc_desc: "380 apartamentos de lujo en 8 hectáreas de jardines tropicales premiados, con más de medio kilómetro de frente de playa privado en Estepona.",
+      doc_desc: "380 apartamentos de lujo en 11 hectáreas de jardines tropicales premiados, con más de medio kilómetro de frente de playa privado en Estepona.",
       skip: "Saltar al contenido",
       nav_label: "Principal", lang_label: "Idioma", menu_open: "Abrir menú", menu_close: "Cerrar menú",
       brand_label: "Alcazaba Beach, volver arriba", stats_label: "Alcazaba Beach en cifras",
       nav_heritage: "Historia", nav_vision: "Visión", nav_amenities: "Instalaciones", nav_gallery: "Galería", nav_location: "Ubicación", nav_owners: "Propietarios",
       hero_kicker: "Nueva Milla de Oro de Estepona",
       hero_h: "Vivir el Mediterráneo, <em>perfeccionado</em> durante décadas.",
-      hero_p: "380 apartamentos de lujo en 8 hectáreas de jardines tropicales premiados, con más de medio kilómetro de frente de playa privado en Estepona.",
+      hero_p: "380 apartamentos de lujo en 11 hectáreas de jardines tropicales premiados, con más de medio kilómetro de frente de playa privado en Estepona.",
       hero_btn: "Descubra Alcazaba Beach", hero_owners: "Área de propietarios",
-      st1: "Apartamentos", st2: "De playa", st3_n: "8", st3: "Hectáreas", st4: "Piscinas",
+      st1: "Apartamentos", st2: "De playa", st3_n: "11", st3: "Hectáreas", st4: "Piscinas",
       her_kicker: "Nuestra Historia",
       her_h: "Un referente de la Costa del Sol, en Estepona",
       her_p1: "Concebida a finales de los años 80 y completada en cinco fases, Alcazaba Beach fue diseñada por el reconocido arquitecto <strong>Melvin Villarroel</strong>, cuya visión situó el espacio humano, el entorno natural y la tradición andaluza en el corazón de la comunidad.",
@@ -925,7 +1016,147 @@ section { padding: 96px 0; }
       ft_explore: "Explorar", ft_owners: "Área de propietarios", ft_contact: "Contacto", ft_legal: "Legal",
       ft_privacy: "Política de privacidad", ft_cookies: "Política de cookies", ft_notice: "Aviso legal",
       ft_copy: "© 2026 Comunidad de Propietarios Alcazaba Beach. Todos los derechos reservados.",
-      ft_switch: "English version", ft_switch_lang: "en"
+      ft_switch: "English version", ft_switch_lang: "en",
+      lb_close: "Cerrar", lb_prev: "Foto anterior", lb_next: "Foto siguiente",
+      lb_live: "Foto {n} de {t}", photo: "foto", photos: "fotos"
+    }
+  };
+
+  // Photo galleries. Each set: its title key, file prefix, and [width, height] of the 1400 px version.
+  // Files are <prefix>NN-800.webp and <prefix>NN-1400.webp. Alt text per language is in ALT below.
+  var G = {
+    pools:      {title: 'a1_h', f: 'img/gal/pools-', d: [[1400,933],[1400,844],[1400,934],[1400,934],[1400,934],[1400,934],[1400,934],[1400,832],[1400,849],[1400,933]]},
+    tennis:     {title: 'a2_h', f: 'img/gal/tennis-', d: [[1400,933],[1400,934],[1400,934],[1400,934]]},
+    football:   {title: 'a3_h', f: 'img/gal/football-', d: [[1400,1209]]},
+    gym:        {title: 'a4_h', f: 'img/gal/gym-', d: [[1400,1050],[1400,1050],[1400,1050]]},
+    restaurant: {title: 'a5_h', f: 'img/gal/restaurant-', d: [[1400,933],[1400,934],[1400,934]]},
+    playground: {title: 'a6_h', f: 'img/gal/playground-', d: [[1400,934],[1400,934]]},
+    coworking:  {title: 'a7_h', f: 'img/gal/coworking-', d: [[1400,1359],[1400,1410],[1400,1301],[1400,1432]]},
+    bikes:      {title: 'a8_h', f: 'img/gal/bikes-', d: [[1400,934],[1400,934],[1400,1115]]},
+    beachfront: {title: 's1_h', f: 'img/gal/beachfront-', d: [[1400,933],[1400,1003]]},
+    gardens:    {title: 's2_h', f: 'img/gal/gardens-', d: [[1400,934],[1400,934],[1400,934],[1400,934],[1400,934],[1400,934],[1400,934],[1400,933]]},
+    gallery:    {title: 'gal_h', f: 'img/gallery-', d: [[1400,934],[1400,819],[1400,934],[1400,934],[1400,934],[1400,934],[1400,934],[1400,934],[1400,1757],[1400,934],[1400,934],[1400,934]]}
+  };
+  var ALT = {
+    en: {
+      pools: [
+        "Aerial view of a curved pool with blue sun loungers and thatched parasols, among palms and white apartments",
+        "Pool with palms and flower beds, looking out to the sea",
+        "Curved pool beyond a dragon tree and clipped hedges, with white apartments behind",
+        "Pool with a thatched pavilion and palms, with the sea beyond",
+        "Pool seen through tropical plants and a wrought-iron pergola",
+        "Pool shaded by a large rubber tree, with the sea beyond the palms",
+        "Wide pool with steps and a handrail, in front of the white terraced apartments",
+        "Rectangular pool on terracotta paving, beside a white building with curved columns",
+        "Curved pool on terracotta paving, seen from under the leaves of a tree",
+        "Aerial view of two pools and a round children's pool among palms and white apartments"
+      ],
+      tennis: [
+        "Aerial view of the tennis courts beside the gardens and apartments, with the sea behind",
+        "Row of tennis courts seen past banana leaves",
+        "Tennis court with the net in the foreground and more courts behind",
+        "Padel court with benches in front, framed by palms and trees"
+      ],
+      football: ["Natural-grass football pitch with a goal, in front of a white building"],
+      gym: [
+        "Gym with cardio machines and weights, looking out to the gardens and the sea",
+        "Wooden sauna with tiered benches",
+        "Inside the wooden sauna, with benches and a water bucket"
+      ],
+      restaurant: [
+        "Thatched restaurant pavilions and sun loungers on the lawn, below the white terraces",
+        "Thatched pavilion beside a garden path, with white apartments behind",
+        "Path across the lawn to the thatched pavilion and its terrace, below the apartments"
+      ],
+      playground: [
+        "Children's play frame with an orange tube slide, swings and spring riders on the lawn",
+        "The play frame and slide seen from the other side, with trees behind"
+      ],
+      coworking: [
+        "Co-working room with white desks and office chairs, and sunlight on the marble floor",
+        "Long view of the co-working space, with desks, bookshelves and windows onto the garden",
+        "Desks in front of a window onto the trees, between full bookshelves",
+        "Meeting table with chairs in front of a wall of books"
+      ],
+      bikes: [
+        "Bicycle storage room with bikes hung on wall racks",
+        "Bicycles on wall racks along a white brick wall",
+        "Bicycles hung on racks around the pillars of the storage room"
+      ],
+      beachfront: [
+        "Aerial view looking straight down on Alcazaba Beach, its pools and gardens along the shoreline",
+        "Aerial view along the coast: the white apartments and the beach, with the mountains behind"
+      ],
+      gardens: [
+        "Lawns and palms leading to a pool, with a glimpse of the sea",
+        "Pink path curving across the lawn between tall palms, with pampas grass and the sea",
+        "Olive trees and palms in front of the white apartments, beside a terracotta path",
+        "Round flower bed with a dragon tree on the lawn, with a pool and palms behind",
+        "Paths winding across the lawns past a large bottle tree, with the apartments behind",
+        "Broad lawn with olive trees and tall palms between the white buildings",
+        "Lawns, olive trees and a pool with thatched parasols, below the apartments",
+        "Garden path between palms towards the sea, with the sun overhead"
+      ]
+    },
+    es: {
+      pools: [
+        "Vista aérea de una piscina de formas curvas con hamacas azules y sombrillas de paja, entre palmeras y apartamentos blancos",
+        "Piscina con palmeras y flores, con vistas al mar",
+        "Piscina de formas curvas tras un drago y setos recortados, con apartamentos blancos al fondo",
+        "Piscina con un cenador de paja y palmeras, con el mar al fondo",
+        "Piscina vista entre plantas tropicales y una pérgola de hierro forjado",
+        "Piscina a la sombra de un gran ficus, con el mar tras las palmeras",
+        "Amplia piscina con escalones y barandilla, frente a los apartamentos blancos escalonados",
+        "Piscina rectangular sobre pavimento de terracota, junto a un edificio blanco de columnas curvas",
+        "Piscina de formas curvas sobre pavimento de terracota, vista bajo las hojas de un árbol",
+        "Vista aérea de dos piscinas y una piscina infantil redonda, entre palmeras y apartamentos blancos"
+      ],
+      tennis: [
+        "Vista aérea de las pistas de tenis junto a los jardines y los apartamentos, con el mar al fondo",
+        "Hilera de pistas de tenis vista entre hojas de platanera",
+        "Pista de tenis con la red en primer plano y más pistas al fondo",
+        "Pista de pádel con bancos delante, entre palmeras y árboles"
+      ],
+      football: ["Campo de fútbol de césped natural con una portería, delante de un edificio blanco"],
+      gym: [
+        "Gimnasio con máquinas de cardio y pesas, con vistas a los jardines y al mar",
+        "Sauna de madera con bancos escalonados",
+        "Interior de la sauna de madera, con bancos y un cubo de agua"
+      ],
+      restaurant: [
+        "Pabellones del restaurante con techo de paja y hamacas en el césped, bajo las terrazas blancas",
+        "Cenador con techo de paja junto a un camino del jardín, con apartamentos blancos al fondo",
+        "Camino por el césped hasta el cenador de paja y su terraza, bajo los apartamentos"
+      ],
+      playground: [
+        "Parque infantil con tobogán de tubo naranja, columpios y balancines de muelle sobre el césped",
+        "La estructura de juegos y el tobogán vistos desde el otro lado, con árboles al fondo"
+      ],
+      coworking: [
+        "Sala de coworking con mesas blancas y sillas de oficina, con sol sobre el suelo de mármol",
+        "Vista general del coworking, con mesas, estanterías y ventanales al jardín",
+        "Mesas frente a una ventana a los árboles, entre estanterías llenas de libros",
+        "Mesa de reuniones con sillas frente a una pared de libros"
+      ],
+      bikes: [
+        "Cuarto de bicicletas con bicicletas colgadas en soportes de pared",
+        "Bicicletas en soportes a lo largo de una pared de ladrillo blanco",
+        "Bicicletas colgadas en soportes alrededor de los pilares del cuarto"
+      ],
+      beachfront: [
+        "Vista aérea cenital de Alcazaba Beach, con sus piscinas y jardines a lo largo de la orilla",
+        "Vista aérea de la costa: los apartamentos blancos y la playa, con la montaña al fondo"
+      ],
+      gardens: [
+        "Césped y palmeras hasta una piscina, con el mar al fondo",
+        "Camino rosado que serpentea por el césped entre altas palmeras, con plumeros y el mar",
+        "Olivos y palmeras frente a los apartamentos blancos, junto a un camino de terracota",
+        "Parterre redondo con un drago en el césped, con una piscina y palmeras al fondo",
+        "Caminos entre el césped junto a un gran árbol de tronco grueso, con los apartamentos al fondo",
+        "Amplio césped con olivos y altas palmeras entre los edificios blancos",
+        "Césped, olivos y una piscina con sombrillas de paja, bajo los apartamentos",
+        "Sendero del jardín entre palmeras hacia el mar, con el sol en lo alto"
+      ]
     }
   };
 
@@ -957,6 +1188,7 @@ section { padding: 96px 0; }
     var mf = document.querySelector('.map iframe'); if (mf) mf.title = d.map_title;
     // Legal pages open in the language the visitor is reading
     document.querySelectorAll('[data-legal]').forEach(function(a){ a.href = a.getAttribute('href').split('?')[0] + (l === 'es' ? '?lang=es' : ''); });
+    fillCounts();
   }
   document.querySelectorAll('.lang-switch button').forEach(function(b){
     b.addEventListener('click', function(){ setLang(b.dataset.lang); });
@@ -998,6 +1230,96 @@ section { padding: 96px 0; }
     var actions = document.querySelector('.map-actions'); if (actions) actions.remove();
     f.focus();
   });
+
+  // Photo galleries (lightbox). A native modal dialog: Esc closes it, the page behind is inert,
+  // and keyboard focus stays inside until it closes.
+  // Screen readers hear each card as e.g. "Seven swimming pools, 10 photos".
+  function fillCounts(){
+    var d = T[lang];
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var n = G[el.dataset.count].d.length;
+      el.textContent = ', ' + n + ' ' + (n === 1 ? d.photo : d.photos);
+    });
+  }
+  fillCounts();
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = lb.querySelector('.lb-img');
+  var lbN = lb.querySelector('.lb-n');
+  var lbLive = lb.querySelector('.lb-live');
+  var lbPrev = lb.querySelector('.lb-prev');
+  var lbNext = lb.querySelector('.lb-next');
+  var cur = {set: null, i: 0, opener: null};
+
+  function altFor(set, i){ return set === 'gallery' ? T[lang]['g' + (i + 1)] : ALT[lang][set][i]; }
+  function files(set, i){
+    var base = G[set].f + String(i + 1).padStart(2, '0');
+    return {src: base + '-1400.webp', srcset: base + '-800.webp 800w, ' + base + '-1400.webp 1400w'};
+  }
+  var SIZES = '(min-width: 1440px) 1400px, 100vw';
+
+  function show(i){
+    var g = G[cur.set], n = g.d.length;
+    cur.i = (i + n) % n;
+    var f = files(cur.set, cur.i), alt = altFor(cur.set, cur.i);
+    lbImg.classList.add('loading');
+    lbImg.width = g.d[cur.i][0]; lbImg.height = g.d[cur.i][1];
+    lbImg.sizes = SIZES; lbImg.srcset = f.srcset; lbImg.src = f.src; lbImg.alt = alt;
+    if (lbImg.complete) lbImg.classList.remove('loading');
+    lbN.textContent = (cur.i + 1) + ' / ' + n;
+    lbLive.textContent = T[lang].lb_live.replace('{n}', cur.i + 1).replace('{t}', n) + '. ' + alt;
+    // Fetch the next photo in the background so moving on feels instant
+    if (n > 1){ var nx = files(cur.set, (cur.i + 1) % n), pre = new Image(); pre.sizes = SIZES; pre.srcset = nx.srcset; pre.src = nx.src; }
+  }
+  lbImg.addEventListener('load', function(){ lbImg.classList.remove('loading'); });
+
+  function openGallery(set, i, opener){
+    cur.set = set; cur.opener = opener;
+    lb.querySelector('.lb-title').innerHTML = T[lang][G[set].title];
+    var many = G[set].d.length > 1;
+    lbPrev.hidden = !many; lbNext.hidden = !many;
+    lbLive.textContent = '';
+    show(i || 0);
+    document.documentElement.style.overflow = 'hidden';
+    lb.showModal();
+    lb.querySelector('.lb-close').focus();
+  }
+  lb.addEventListener('close', function(){
+    document.documentElement.style.overflow = '';
+    lbImg.removeAttribute('srcset'); lbImg.removeAttribute('src');
+    if (cur.opener) cur.opener.focus();
+  });
+
+  document.querySelectorAll('[data-gallery]').forEach(function(b){
+    b.addEventListener('click', function(){ openGallery(b.dataset.gallery, +(b.dataset.index || 0), b); });
+  });
+  lb.querySelector('.lb-close').addEventListener('click', function(){ lb.close(); });
+  lbPrev.addEventListener('click', function(){ show(cur.i - 1); });
+  lbNext.addEventListener('click', function(){ show(cur.i + 1); });
+  lb.addEventListener('keydown', function(e){
+    if (G[cur.set].d.length < 2) return;
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); show(cur.i - 1); }
+    else if (e.key === 'ArrowRight'){ e.preventDefault(); show(cur.i + 1); }
+  });
+  // A click on the dark area around the photo closes the gallery
+  var swipedAt = 0;
+  lb.addEventListener('click', function(e){
+    if (Date.now() - swipedAt < 400) return; // the end of a swipe is not a click
+    if (e.target === lb || e.target.classList.contains('lb-stage') || e.target.classList.contains('lb-top')) lb.close();
+  });
+  // Swipe left or right on touch screens
+  var sx = null, sy = 0;
+  var stage = lb.querySelector('.lb-stage');
+  stage.addEventListener('pointerdown', function(e){ if (e.isPrimary && e.pointerType !== 'mouse'){ sx = e.clientX; sy = e.clientY; } });
+  stage.addEventListener('pointerup', function(e){
+    if (sx === null) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
+      swipedAt = Date.now();
+      if (G[cur.set].d.length > 1) show(cur.i + (dx < 0 ? 1 : -1));
+    }
+  });
+  stage.addEventListener('pointercancel', function(){ sx = null; });
 
   // Reveal on scroll (CSS keeps everything visible without JS or with reduced motion)
   var reveals = document.querySelectorAll('.reveal');
